@@ -1,0 +1,5 @@
+[
+  {"id": 1, "nombre": "Arco de Macramé",   "descripcion": "Arco artesanal para ceremonias.",    "categoria": "Matrimonios", "material": "Algodón y madera",  "dimensiones": "200 x 180 cm", "precio": 120000, "disponible": true},
+  {"id": 2, "nombre": "Colgante Festival", "descripcion": "Decoración artesanal para eventos.", "categoria": "Festivales",  "material": "Cordón de algodón", "dimensiones": "80 x 50 cm",   "precio": 45000,  "disponible": true},
+  {"id": 3, "nombre": "Tapiz Bohemio",     "descripcion": "Tapiz para decoración del hogar.",   "categoria": "Interiores",  "material": "Algodón natural",   "dimensiones": "120 x 80 cm",  "precio": 65000,  "disponible": false}
+]
