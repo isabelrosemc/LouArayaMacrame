@@ -32,8 +32,35 @@ class ProductoRepository {
 
     // Respaldo cuando no hay conexión o la API no responde
     fun productosLocales(): List<Producto> = listOf(
-        Producto(1, "Arco de Macramé", "Matrimonios", "Arco artesanal para ceremonias.", "Algodón y madera", "200 x 180 cm", 120000, true),
-        Producto(2, "Colgante Festival", "Festivales", "Decoración artesanal para eventos.", "Cordón de algodón", "80 x 50 cm", 45000, true),
-        Producto(3, "Tapiz Bohemio", "Interiores", "Tapiz para decoración del hogar.", "Algodón natural", "120 x 80 cm", 65000, false)
+        Producto(
+            id = 1,
+            nombre = "Arco de Macramé",
+            categoria = "Matrimonios",
+            descripcion = "Arco artesanal para ceremonias.",
+            material = "Algodón y madera",
+            dimensiones = "200 x 180 cm",
+            precio = 120000,
+            disponible = true
+        ),
+        Producto(
+            id = 2,
+            nombre = "Colgante Festival",
+            categoria = "Festivales",
+            descripcion = "Decoración artesanal para eventos.",
+            material = "Cordón de algodón",
+            dimensiones = "80 x 50 cm",
+            precio = 45000,
+            disponible = true
+        ),
+        Producto(
+            id = 3,
+            nombre = "Tapiz Bohemio",
+            categoria = "Interiores",
+            descripcion = "Tapiz para decoración del hogar.",
+            material = "Algodón natural",
+            dimensiones = "120 x 80 cm",
+            precio = 65000,
+            disponible = false
+        )
     )
 }
