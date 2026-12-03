@@ -36,7 +36,7 @@ class ProductoViewModel(
     fun filtrar(valor: String) { _categoria.value = valor }
     fun obtener(id: Int) = _uiState.value.productos.find { it.id == id }
 
-    // GET /productos. Si falla, muestra el catálogo local y un mensaje con opción de reintentar.
+    // GET /productos. Si falla, informa error de conexión sin simular catálogo en línea.
     fun cargarProductos() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -47,8 +47,8 @@ class ProductoViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        productos = it.productos.ifEmpty { repository.productosLocales() },
-                        errorMessage = mensajeError("Sin conexión con el servidor, mostrando catálogo local", e)
+                        productos = emptyList(),
+                        errorMessage = mensajeError("Sin conexión con el servidor", e)
                     )
                 }
             }
