@@ -4,7 +4,6 @@ import com.example.applouaraya.model.Producto
 import com.example.applouaraya.repository.ProductoRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
-import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -57,16 +56,15 @@ class ProductoViewModelTest {
     }
 
     @Test
-    fun `cargarProductos con error usa catalogo local de respaldo y muestra mensaje`() = runTest(dispatcher) {
+    fun `cargarProductos con error deja lista vacia y muestra mensaje de desconexion`() = runTest(dispatcher) {
         val repoMock = mockk<ProductoRepository>()
         coEvery { repoMock.obtenerProductos() } throws RuntimeException("Sin red")
-        every { repoMock.productosLocales() } returns sampleProductos
 
         val vm = ProductoViewModel(repository = repoMock)
         advanceUntilIdle()
 
         assertFalse(vm.uiState.value.isLoading)
-        assertEquals(sampleProductos, vm.uiState.value.productos)
+        assertTrue(vm.uiState.value.productos.isEmpty())
         assertNotNull(vm.uiState.value.errorMessage)
         assertTrue(vm.uiState.value.errorMessage!!.contains("Sin conexión con el servidor"))
     }
