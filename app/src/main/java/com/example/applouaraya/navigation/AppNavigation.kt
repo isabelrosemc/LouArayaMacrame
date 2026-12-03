@@ -28,6 +28,7 @@ fun AppNavigation() {
     val favoritos: FavoritosViewModel = viewModel()
     val cotizacion: CotizacionViewModel = viewModel()
     val qr: EscanerQRViewModel = viewModel()
+    val apiExterna: ApiExternaViewModel = viewModel()
 
     val cliente: ClienteEntity? by sesion.clienteAutenticado.collectAsStateWithLifecycle()
     val clienteId: Int? = cliente?.id
@@ -133,7 +134,8 @@ fun AppNavigation() {
                         irFavoritos = { nav.navigate(Screen.Favoritos.route) },
                         irMapa = { nav.navigate(Screen.Mapa.route) },
                         irQR = { nav.navigate(Screen.EscanerQR.route) },
-                        irSolicitudes = { nav.navigate(Screen.Solicitudes.route) }
+                        irSolicitudes = { nav.navigate(Screen.Solicitudes.route) },
+                        irApiExterna = { nav.navigate(Screen.GestionCampanas.route) }
                     )
                 }
             }
@@ -227,7 +229,9 @@ fun AppNavigation() {
                 }
             }
             composable(Screen.GestionCampanas.route) {
-                PantallaPendiente("Campañas", "Funcionalidad planificada para versión extendida.")
+                if (clienteId != null) {
+                    ApiExternaScreen(vm = apiExterna)
+                }
             }
             composable(Screen.Notificaciones.route) {
                 PantallaPendiente("Notificaciones", "Notificaciones locales y promociones activas.")

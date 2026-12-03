@@ -1,8 +1,5 @@
 package com.example.applouaraya.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -195,7 +192,8 @@ fun DashboardScreen(
     irFavoritos: () -> Unit,
     irMapa: () -> Unit,
     irQR: () -> Unit,
-    irSolicitudes: () -> Unit
+    irSolicitudes: () -> Unit,
+    irApiExterna: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -213,7 +211,8 @@ fun DashboardScreen(
             Triple("Mis favoritos", Icons.Default.Favorite, irFavoritos),
             Triple("Mapa de ferias", Icons.Default.Place, irMapa),
             Triple("Escanear código QR", Icons.Default.Search, irQR),
-            Triple("Solicitudes y compras", Icons.Default.Edit, irSolicitudes)
+            Triple("Solicitudes y compras", Icons.Default.Edit, irSolicitudes),
+            Triple("Inspiración / API Externa", Icons.Default.Info, irApiExterna)
         )
 
         accesos.forEach { (titulo, icono, accion) ->
