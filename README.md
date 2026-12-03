@@ -159,3 +159,5 @@ start app\build\reports\jacoco\jacocoTestReport\html\index.html
 .\gradlew.bat assembleRelease
 # En Linux/macOS: ./gradlew assembleRelease
 ```
+
+LINK TRELLO:  https://trello.com/invite/b/6b10de19a37b92c43f205f1d/ATTI8d9966842fe73395d98062701ceec2839F07F273/louarayamacrame
